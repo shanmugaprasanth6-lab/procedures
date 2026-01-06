@@ -1,0 +1,23 @@
+
+
+
+create table shopping(Product_ID int,Product_Name varchar(20),Product_Price int,Quantity int);
+insert into shopping values(1081,'pen',10,100),(1052,'pencil',40,20),(1033,'Note',40,100);
+
+select * from shopping;
+
+DELIMITER &&
+CREATE PROCEDURE update_shopping_data(
+IN id int,
+name varchar(20),
+price int,
+quantity int)
+BEGIN
+update shopping set Product_Name=name, Product_Price=price, Quantity=quantity
+where Product_ID=id;
+END &&
+DELIMITER ;
+
+CALL update_shopping_data(1001,'laptop',250,10);
+
+select * from shopping where Product_id=1081;
